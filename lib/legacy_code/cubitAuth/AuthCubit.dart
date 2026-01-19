@@ -1,7 +1,10 @@
+// ignore_for_file: unused_local_variable
+
 import 'package:bloc/bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:scholar_chat/cubitAuth/AuthStates.dart';
+import 'package:scholar_chat/legacy_code/cubitAuth/AuthStates.dart';
 
 class AuthCubit extends Cubit<Authstates> {
   AuthCubit() : super(AuthIntialState());
@@ -15,8 +18,12 @@ class AuthCubit extends Cubit<Authstates> {
           .createUserWithEmailAndPassword(email: email, password: password);
 
       emit(AuthSuccessState());
-      print(email);
-      print(password);
+      if (kDebugMode) {
+        print(email);
+      }
+      if (kDebugMode) {
+        print(password);
+      }
     } on FirebaseAuthException catch (ex) {
       if (ex.code == 'email-already-in-use') {
         emit(AuthErrorState(message: 'This email is already registered'));

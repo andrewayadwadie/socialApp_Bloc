@@ -1,11 +1,12 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:scholar_chat/chatBloc/chatBloc.dart';
-import 'package:scholar_chat/chatBloc/chatEvents.dart';
-import 'package:scholar_chat/chatBloc/chatStates.dart';
-import 'package:scholar_chat/constants.dart';
-import 'package:scholar_chat/widgets/chat_buble.dart';
-import 'package:scholar_chat/pages/login_page.dart';
+import 'package:scholar_chat/features/chat/presentation/chatBloc/chatBloc.dart';
+import 'package:scholar_chat/features/chat/presentation/chatBloc/chatEvents.dart';
+import 'package:scholar_chat/features/chat/presentation/chatBloc/chatStates.dart';
+import 'package:scholar_chat/core/constants.dart';
+import 'package:scholar_chat/features/chat/presentation/widgets/chat_buble.dart';
+import 'package:scholar_chat/features/auth/presentation/pages/login_page.dart';
 
 // ignore: must_be_immutable
 class ChatPage extends StatelessWidget {
@@ -19,11 +20,15 @@ class ChatPage extends StatelessWidget {
 
   void _sendMessage(BuildContext context, String email) {
     final data = controller.text;
-    print('Attempting to send message: "$data" with email: "$email"'); // Debug
+    if (kDebugMode) {
+      print('Attempting to send message: "$data" with email: "$email"');
+    } // Debug
 
     if (data.trim().isNotEmpty) {
       if (email.isEmpty) {
-        print('ERROR: Email is empty!'); // Debug
+        if (kDebugMode) {
+          print('ERROR: Email is empty!');
+        } // Debug
         return;
       }
 
@@ -32,9 +37,11 @@ class ChatPage extends StatelessWidget {
       // context.read<Chatbloc>().add(SendMessagwEvent(data: data, email: email));
       controller.clear();
       _controller.animateTo(0,
-          duration: Duration(milliseconds: 500), curve: Curves.easeIn);
+          duration: const Duration(milliseconds: 500), curve: Curves.easeIn);
     } else {
-      print('Message is empty, not sending'); // Debug
+      if (kDebugMode) {
+        print('Message is empty, not sending');
+      } // Debug
     }
   }
 
@@ -43,14 +50,16 @@ class ChatPage extends StatelessWidget {
     final String email =
         (ModalRoute.of(context)!.settings.arguments as String?) ?? '';
 
-    print('ChatPage email: "$email"'); // Debug
+    if (kDebugMode) {
+      print('ChatPage email: "$email"');
+    } // Debug
 
     // Redirect to login if email is empty
     if (email.isEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         Navigator.pushReplacementNamed(context, LoginPage.id);
       });
-      return Scaffold(
+      return const Scaffold(
         body: Center(
           child: Text('Redirecting to login...'),
         ),
@@ -72,7 +81,7 @@ class ChatPage extends StatelessWidget {
                     kLogo,
                     height: 50,
                   ),
-                  Text('chat'),
+                  const Text('chat'),
                 ],
               ),
               centerTitle: true,
@@ -113,7 +122,7 @@ class ChatPage extends StatelessWidget {
                         onTap: () {
                           _sendMessage(context, email);
                         },
-                        child: Icon(
+                        child: const Icon(
                           Icons.send,
                           color: kPrimaryColor,
                         ),
@@ -123,7 +132,7 @@ class ChatPage extends StatelessWidget {
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
-                        borderSide: BorderSide(
+                        borderSide: const BorderSide(
                           color: kPrimaryColor,
                         ),
                       ),

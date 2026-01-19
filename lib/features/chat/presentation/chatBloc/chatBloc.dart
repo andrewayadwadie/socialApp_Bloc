@@ -1,9 +1,11 @@
+// ignore_for_file: file_names
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:scholar_chat/chatBloc/chatEvents.dart';
-import 'package:scholar_chat/chatBloc/chatStates.dart';
-import 'package:scholar_chat/constants.dart';
-import 'package:scholar_chat/models/message.dart';
+import 'package:scholar_chat/features/chat/presentation/chatBloc/chatEvents.dart';
+import 'package:scholar_chat/features/chat/presentation/chatBloc/chatStates.dart';
+import 'package:scholar_chat/core/constants.dart';
+import 'package:scholar_chat/features/chat/data/models/message.dart';
 
 class Chatbloc extends Bloc<Chatevents, ChatStates> {
   List<Message> messagesList = [];

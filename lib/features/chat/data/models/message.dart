@@ -1,4 +1,4 @@
-import 'package:scholar_chat/constants.dart';
+import 'package:scholar_chat/core/constants.dart';
 
 class Message {
   final String message;

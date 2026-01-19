@@ -2,12 +2,12 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:scholar_chat/pages/chat_page.dart';
-import 'package:scholar_chat/pages/login_page.dart';
-import 'package:scholar_chat/pages/resgister_page.dart';
-import 'package:scholar_chat/simpleBlocObserer.dart';
+import 'package:scholar_chat/features/chat/presentation/pages/chat_page.dart';
+import 'package:scholar_chat/features/auth/presentation/pages/login_page.dart';
+import 'package:scholar_chat/features/auth/presentation/pages/resgister_page.dart';
+import 'package:scholar_chat/core/simpleBlocObserer.dart';
 
-import 'firebase_options.dart';
+import 'core/firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,7 +26,7 @@ void main() async {
   // Set up BLoC observer for debugging
   Bloc.observer = SimpleBlocObserver();
 
-  runApp(ScholarChat());
+  runApp(const ScholarChat());
 }
 
 class ScholarChat extends StatelessWidget {

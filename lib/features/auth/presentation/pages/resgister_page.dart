@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:scholar_chat/AuthBloc/AuthBloc.dart';
-import 'package:scholar_chat/AuthBloc/AuyhEvent.dart';
-import 'package:scholar_chat/constants.dart';
-import 'package:scholar_chat/cubitAuth/AuthStates.dart';
-import 'package:scholar_chat/helper/show_snack_bar.dart';
-import 'package:scholar_chat/pages/chat_page.dart';
-import 'package:scholar_chat/widgets/custom_button.dart';
-import 'package:scholar_chat/widgets/custom_text_field.dart';
+import 'package:scholar_chat/features/auth/presentation/AuthBloc/AuthBloc.dart';
+import 'package:scholar_chat/features/auth/presentation/AuthBloc/AuyhEvent.dart';
+import 'package:scholar_chat/core/constants.dart';
+import 'package:scholar_chat/legacy_code/cubitAuth/AuthStates.dart';
+import 'package:scholar_chat/core/helper/show_snack_bar.dart';
+import 'package:scholar_chat/features/chat/presentation/pages/chat_page.dart';
+import 'package:scholar_chat/features/auth/presentation/widgets/custom_button.dart';
+import 'package:scholar_chat/features/auth/presentation/widgets/custom_text_field.dart';
 
 // ignore: must_be_immutable
 class RegisterPage extends StatelessWidget {
@@ -17,6 +17,8 @@ class RegisterPage extends StatelessWidget {
   late String password;
 
   GlobalKey<FormState> formKey = GlobalKey();
+
+  RegisterPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -42,14 +44,14 @@ class RegisterPage extends StatelessWidget {
                 key: formKey,
                 child: ListView(
                   children: [
-                    SizedBox(
+                    const SizedBox(
                       height: 75,
                     ),
                     Image.asset(
                       'assets/images/scholar.png',
                       height: 100,
                     ),
-                    Row(
+                    const Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
@@ -62,10 +64,10 @@ class RegisterPage extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 75,
                     ),
-                    Row(
+                    const Row(
                       children: [
                         Text(
                           'REGISTER',
@@ -85,7 +87,7 @@ class RegisterPage extends StatelessWidget {
                       },
                       hintText: 'Email',
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 10,
                     ),
                     CustomFormTextField(
@@ -94,11 +96,11 @@ class RegisterPage extends StatelessWidget {
                       },
                       hintText: 'Password',
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 20,
                     ),
                     state is AuthLoadingState
-                        ? Center(child: CircularProgressIndicator())
+                        ? const Center(child: CircularProgressIndicator())
                         : CustomButon(
                             onTap: () async {
                               if (formKey.currentState!.validate()) {
@@ -111,13 +113,13 @@ class RegisterPage extends StatelessWidget {
                             },
                             text: 'REGISTER',
                           ),
-                    SizedBox(
+                    const SizedBox(
                       height: 10,
                     ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(
+                        const Text(
                           'already have an account?',
                           style: TextStyle(
                             color: Colors.white,
@@ -127,7 +129,7 @@ class RegisterPage extends StatelessWidget {
                           onTap: () {
                             Navigator.pop(context);
                           },
-                          child: Text(
+                          child: const Text(
                             '  Login',
                             style: TextStyle(
                               color: Color(0xffC7EDE6),
